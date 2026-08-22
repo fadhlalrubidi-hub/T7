@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المطور فضل عبدالله الشعيبي | ELITE SYSTEM & AI</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --danger-red: #ff003c;
+            --pure-white: #ffffff;
+            --bg-black: #000000;
+            --text-main: #ffffff;
+            --text-muted: #d0d0d0;
+            --glass-bg: rgba(10, 10, 12, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --glow-red: rgba(255, 0, 60, 0.35);
+            --hud-blue: #00f0ff;
+            --bio-green: #00ff88;
+            --cosmic-purple: #b026ff;
+            --hacker-green: #00ff00;
+            --metal-light: #4a4a52;
+            --metal-dark: #1a1a1f;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-black); }
+        ::-webkit-scrollbar-thumb { background: var(--danger-red); border-radius: 10px; }
+
+        body { cursor: crosshair; margin: 0; padding: 0; background-color: var(--bg-black); color: var(--text-main); font-family: 'Tajawal', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+        
+        .cursor-dot { position: fixed; top: 0; left: 0; width: 4px; height: 4px; background: var(--danger-red); border-radius: 50%; pointer-events: none; z-index: 99999; transform: translate(-50%, -50%); box-shadow: 0 0 15px var(--danger-red); }
+        .cursor-ring { position: fixed; top: 0; left: 0; width: 30px; height: 30px; border: 1px solid rgba(255, 0, 60, 0.6); border-radius: 50%; pointer-events: none; z-index: 99998; transform: translate(-50%, -50%); transition: width 0.2s, height 0.2s; }
+        .cursor-ring::before, .cursor-ring::after { content: ''; position: absolute; background: var(--danger-red); }
+        .cursor-ring::before { top: 50%; left: -5px; right: -5px; height: 1px; transform: translateY(-50%); opacity: 0.5; }
+        .cursor-ring::after { left: 50%; top: -5px; bottom: -5px; width: 1px; transform: translateX(-50%); opacity: 0.5; }
+
+        .screen-scanner { position: fixed; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--danger-red), transparent); box-shadow: 0 0 15px var(--danger-red); opacity: 0.3; z-index: 99990; pointer-events: none; animation: scan-screen 8s linear infinite; }
+
+        #page-transition { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 10005; pointer-events: none; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+        #page-transition.active { opacity: 1; visibility: visible; }
+        .transition-curtain { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 5, 5, 0.9); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border-bottom: 2px solid var(--danger-red); box-shadow: 0 10px 50px var(--glow-red); transform: translateY(-100%); transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1); }
+        #page-transition.active .transition-curtain { transform: translateY(0); }
+
+        #auth-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-black); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 10010; transition: opacity 0.8s, transform 0.8s; padding: 20px; box-sizing: border-box; text-align: center; }
+        .auth-title { color: var(--pure-white); font-family: 'Share Tech Mono'; font-size: 3.5rem; margin-bottom: 10px; letter-spacing: 8px; }
+        .auth-subtitle { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 40px; letter-spacing: 3px; font-family: 'Share Tech Mono'; }
+        .auth-btn { background: rgba(255, 0, 60, 0.05); color: var(--danger-red); border: 1px solid var(--danger-red); padding: 16px 40px; font-family: 'Share Tech Mono', monospace; font-size: 1.3rem; cursor: pointer; transition: all 0.3s; letter-spacing: 3px; text-transform: uppercase; box-shadow: 0 0 25px var(--glow-red); border-radius: 8px; position: relative; overflow: hidden; }
+        .auth-btn:hover { background: var(--danger-red); color: #fff; box-shadow: 0 0 50px var(--danger-red); transform: translateY(-2px); }
+
+        .sound-control { position: fixed; bottom: 20px; left: 20px; z-index: 9999; background: rgba(12, 12, 15, 0.85); border: 1px solid var(--danger-red); color: var(--danger-red); width: 45px; height: 45px; border-radius: 12px; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 0 15px rgba(255,0,60,0.2); transition: all 0.3s ease; backdrop-filter: blur(10px); font-size: 1.3rem; opacity: 0; transform: translateY(20px); }
+        .sound-control.active { opacity: 1; transform: translateY(0); }
+        .sound-control:hover { background: var(--danger-red); color: var(--pure-white); box-shadow: 0 0 25px var(--danger-red); transform: translateY(-3px); }
+
+        .hud-nav-wrapper { position: fixed; top: 15px; width: 100%; display: flex; justify-content: center; z-index: 100; transform: translateY(-120%); opacity: 0; animation: slide-down 0.8s 0.3s forwards cubic-bezier(0.16, 1, 0.3, 1); padding: 0 15px; box-sizing: border-box; }
+        .hud-nav { background: rgba(12, 12, 15, 0.85); backdrop-filter: blur(25px); border: 1px solid var(--glass-border); border-radius: 14px; padding: 6px; display: flex; gap: 6px; align-items: center; box-shadow: 0 20px 50px rgba(0,0,0,0.8); overflow-x: auto; max-width: 100%; }
+        .hud-nav::-webkit-scrollbar { display: none; }
+        .hud-nav a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; padding: 10px 16px; cursor: pointer; transition: all 0.3s ease; border-radius: 10px; border: 1px solid transparent; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+        .hud-nav a i { font-size: 1.1rem; color: #aaa; transition: all 0.3s ease; }
+        .hud-nav a:hover { color: var(--pure-white); background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); }
+        .hud-nav a:hover i { color: var(--danger-red); transform: scale(1.1); }
+        .hud-nav a.active { background: rgba(255, 0, 60, 0.15); border-color: var(--danger-red); color: var(--pure-white); box-shadow: 0 0 20px rgba(255, 0, 60, 0.25); }
+        .hud-nav a.active i { color: var(--danger-red); text-shadow: 0 0 10px var(--danger-red); }
+
+        .container { max-width: 1300px; margin: 0 auto; padding: 130px 20px 60px 20px; position: relative; z-index: 10; box-sizing: border-box; }
+        .section { display: none; opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .section.active { display: block; opacity: 1; transform: translateY(0); }
+
+        .glass-panel { background: var(--glass-bg); backdrop-filter: blur(25px); border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: 0 30px 60px rgba(0,0,0,0.8); padding: 35px; position: relative; overflow: hidden; border-top: 1px solid rgba(255, 255, 255, 0.2); margin-bottom: 30px; }
+        .grid-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; margin-bottom: 40px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 25px; }
+        
+        .header-title { font-family: 'Share Tech Mono', 'Tajawal', sans-serif; font-size: 2.5rem; color: var(--pure-white); margin-bottom: 12px; text-shadow: 0 0 20px rgba(255,255,255,0.2); }
+        .subtitle { font-family: 'Share Tech Mono'; font-size: 1.15rem; color: var(--danger-red); margin-bottom: 20px; letter-spacing: 1px; }
+        p { font-size: 1.1rem; line-height: 1.9; color: var(--pure-white); font-weight: 500; margin-bottom: 18px; }
+        .highlight { color: var(--hud-blue); font-weight: 700; text-shadow: 0 0 10px rgba(0,240,255,0.3); }
+        .highlight-bio { color: var(--bio-green); font-weight: 700; text-shadow: 0 0 10px rgba(0,255,136,0.3); }
+        .highlight-cosmic { color: var(--cosmic-purple); font-weight: 700; text-shadow: 0 0 10px rgba(176,38,255,0.4); }
+
+        .premium-card { background: rgba(15, 15, 18, 0.85); border: 1px solid var(--glass-border); padding: 30px 20px 25px 20px; border-radius: 16px; transition: all 0.3s ease; position: relative; box-shadow: 0 15px 30px rgba(0,0,0,0.5); display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; }
+        .premium-card:hover { transform: translateY(-4px); border-color: rgba(255,0,60,0.5); box-shadow: 0 20px 40px rgba(0,0,0,0.8), 0 0 25px var(--glow-red); }
+        
+        .sys-data { position: absolute; top: 10px; right: 15px; font-family: 'Share Tech Mono'; font-size: 0.7rem; color: var(--danger-red); opacity: 0.8; }
+        .sys-status { position: absolute; top: 10px; left: 15px; font-family: 'Share Tech Mono'; font-size: 0.7rem; color: var(--hud-blue); opacity: 0.8; animation: blink 2s infinite; }
+
+        .hud-icon-wrapper { position: relative; width: 80px; height: 80px; display: flex; justify-content: center; align-items: center; margin-bottom: 20px; }
+        .hud-ring { position: absolute; border-radius: 50%; }
+        .hud-ring.outer { width: 100%; height: 100%; border: 1px solid transparent; border-top: 2px solid var(--danger-red); border-bottom: 2px dashed rgba(255,255,255,0.2); animation: spin 8s linear infinite; }
+        .hud-ring.middle { width: 75%; height: 75%; border: 1px solid transparent; border-right: 2px solid var(--pure-white); border-left: 2px dotted var(--danger-red); animation: spin 4s linear infinite reverse; }
+        .hud-ring.inner { width: 50%; height: 50%; border: 1px solid rgba(255,255,255,0.05); background: rgba(255,0,60,0.05); box-shadow: inset 0 0 10px rgba(255,0,60,0.2); animation: pulse-ring 2s infinite alternate; }
+
+        .premium-icon { font-size: 2rem; color: var(--danger-red); z-index: 2; transition: 0.3s; filter: drop-shadow(0 0 8px rgba(255,0,60,0.5)); }
+        .premium-card:hover .premium-icon { color: var(--pure-white); filter: drop-shadow(0 0 15px var(--pure-white)); animation: glitch 0.3s ease-in-out forwards; }
+        .premium-card h3 { font-size: 1.35rem; color: var(--pure-white); margin-bottom: 10px; font-family: 'Tajawal'; font-weight: 700; }
+        .premium-card p { font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 0; text-align: center; }
+
+        #ai-robot { position: fixed; bottom: -300px; right: 20px; z-index: 9999; display: flex; flex-direction: column; align-items: center; transition: bottom 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        #ai-robot.active { bottom: 20px; }
+        
+        .robot-dialog { background: rgba(10,10,12,0.95); border: 1px solid var(--danger-red); color: var(--pure-white); padding: 12px 18px; border-radius: 8px; margin-bottom: 15px; font-family: 'Share Tech Mono', 'Tajawal', monospace; font-size: 0.95rem; opacity: 0; transition: opacity 0.4s; width: 280px; text-align: left; box-shadow: 0 10px 25px rgba(0,0,0,0.8), inset 0 0 15px rgba(255,0,60,0.2); position: relative; direction: ltr; }
+        .robot-dialog::after { content: ''; position: absolute; bottom: -8px; right: 40px; border-width: 8px 8px 0; border-style: solid; border-color: var(--danger-red) transparent transparent transparent; }
+        .robot-dialog.show { opacity: 1; }
+        .robot-dialog .cursor { display: inline-block; width: 8px; height: 15px; background: var(--danger-red); margin-left: 5px; animation: blink 1s infinite; }
+
+        .robot-body { width: 120px; height: 140px; position: relative; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 15px 20px rgba(0,0,0,0.9)); }
+        .robot-antenna { position: absolute; top: -25px; left: 25px; width: 4px; height: 35px; background: linear-gradient(to right, #666, #aaa, #333); border-radius: 2px; z-index: 1; }
+        .robot-antenna::after { content: ''; position: absolute; top: -6px; left: -3px; width: 10px; height: 10px; background: var(--danger-red); border-radius: 50%; box-shadow: 0 0 10px var(--danger-red); animation: pulse-eye 1.5s infinite alternate; }
+        .robot-sensor-array { position: absolute; top: -15px; right: 20px; width: 15px; height: 15px; background: #111; border: 2px solid var(--metal-light); border-radius: 3px; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; padding: 1px; }
+        .robot-sensor-dot { background: var(--hud-blue); border-radius: 50%; opacity: 0.7; }
+        
+        .robot-head-casing { width: 90px; height: 75px; background: linear-gradient(135deg, var(--metal-light) 0%, var(--metal-dark) 100%); border: 2px solid #222; border-top: 3px solid #555; border-radius: 20px 20px 10px 10px; position: relative; z-index: 3; box-shadow: inset 0 -5px 15px rgba(0,0,0,0.8), 0 5px 10px rgba(0,0,0,0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .robot-head-seam { position: absolute; top: 15px; width: 100%; height: 2px; background: rgba(0,0,0,0.6); border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .robot-screws { position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; }
+        .robot-screws::before, .robot-screws::after { content: ''; position: absolute; width: 4px; height: 4px; background: #111; border-radius: 50%; border: 1px solid #444; top: 8px; }
+        .robot-screws::before { left: 10px; } .robot-screws::after { right: 10px; }
+        
+        .pixel-face { width: 70px; height: 40px; background: #050508; border-radius: 8px; border: 2px solid #000; box-shadow: inset 0 0 15px rgba(255,0,60,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; position: relative; overflow: hidden; }
+        .face-scanline { position: absolute; width: 100%; height: 2px; background: rgba(255,0,60,0.2); top: 0; animation: scan-screen 3s linear infinite; }
+        
+        .pixel-eyes { display: flex; gap: 15px; z-index: 2; }
+        .pixel-eye-container { width: 18px; height: 18px; background: #000; border: 2px solid #333; border-radius: 50%; position: relative; overflow: hidden; box-shadow: 0 0 5px rgba(0,0,0,0.8), inset 0 0 5px var(--danger-red); }
+        .pixel-eye-lens { position: absolute; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4) 0%, transparent 40%); }
+        .pupil { width: 6px; height: 6px; background: var(--pure-white); box-shadow: 0 0 8px var(--danger-red), 0 0 15px var(--danger-red); border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); transition: transform 0.1s ease-out; }
+        
+        .pixel-mouth { width: 30px; height: 3px; background: #111; border: 1px solid #333; border-radius: 2px; position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+        .mouth-led { width: 100%; height: 1px; background: var(--danger-red); box-shadow: 0 0 8px var(--danger-red); transition: height 0.1s; }
+        .pixel-mouth.talking-sync .mouth-led { animation: mechanical-talk 0.15s infinite; }
+
+        .robot-neck { width: 35px; height: 20px; background: repeating-linear-gradient(0deg, #111 0px, #111 3px, #333 3px, #333 5px); border-left: 2px solid #000; border-right: 2px solid #000; z-index: 2; position: relative; }
+        .neck-cable { position: absolute; width: 4px; height: 100%; background: var(--danger-red); left: 5px; box-shadow: 0 0 5px var(--danger-red); }
+        .neck-hydraulic { position: absolute; width: 6px; height: 100%; background: linear-gradient(to right, #888, #ccc, #666); right: 5px; }
+        
+        .robot-torso { width: 110px; height: 50px; background: linear-gradient(180deg, var(--metal-light) 0%, var(--metal-dark) 100%); border-radius: 15px 15px 5px 5px; border: 2px solid #222; position: relative; z-index: 3; box-shadow: inset 0 5px 10px rgba(255,255,255,0.1), 0 5px 15px rgba(0,0,0,0.8); display: flex; justify-content: center; align-items: center; }
+        .torso-core { width: 30px; height: 30px; border-radius: 50%; background: #000; border: 3px solid #333; display: flex; justify-content: center; align-items: center; box-shadow: inset 0 0 10px #000; }
+        .core-reactor { width: 15px; height: 15px; border-radius: 50%; background: var(--hud-blue); box-shadow: 0 0 15px var(--hud-blue), inset 0 0 5px #fff; animation: pulse-ring 2s infinite alternate; }
+        .torso-vents { position: absolute; left: 10px; top: 15px; display: flex; flex-direction: column; gap: 3px; }
+        .vent-slot { width: 15px; height: 3px; background: #000; border-bottom: 1px solid #555; }
+        .torso-panel { position: absolute; right: 10px; top: 10px; width: 20px; height: 30px; border: 1px dashed #555; display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; }
+        .panel-led { width: 4px; height: 4px; background: #333; border-radius: 50%; }
+        .panel-led.active-led { background: var(--bio-green); box-shadow: 0 0 5px var(--bio-green); animation: blink 1s infinite alternate; }
+        
+        .robot-shoulder { position: absolute; width: 25px; height: 25px; background: var(--metal-dark); border: 2px solid #333; border-radius: 50%; top: 5px; z-index: 4; box-shadow: inset 0 0 5px #000; }
+        .robot-shoulder.left { left: -10px; } .robot-shoulder.right { right: -10px; }
+        .robot-arm { width: 12px; height: 45px; background: linear-gradient(to right, #444, #777, #333); position: absolute; left: 5px; top: 15px; transform-origin: top center; transform: rotate(15deg); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border-radius: 6px; border: 1px solid #222; box-shadow: inset 0 0 5px rgba(0,0,0,0.8); }
+        .robot-arm::after { content: ''; position: absolute; bottom: -5px; left: 1px; width: 10px; height: 10px; background: #222; border-radius: 50%; border: 1px solid #555; }
+        .robot-arm.pointing { transform: rotate(-120deg) translateY(-5px); }
+
+        /* الجمجمة وحركتها */
+        #ghost-skull { 
+            position: fixed; 
+            top: 50%; 
+            left: 50%; 
+            z-index: 10000; 
+            pointer-events: none; 
+            opacity: 0; 
+            transition: opacity 0.8s ease, top 1.2s cubic-bezier(0.25, 1, 0.5, 1), left 1.2s cubic-bezier(0.25, 1, 0.5, 1), filter 0.8s ease;
+            display: none; 
+        }
+        #ghost-skull.active-float { opacity: 1; }
+        #ghost-skull.ghost-mode {
+            opacity: 0.15 !important; 
+            filter: drop-shadow(0 0 20px var(--danger-red)) blur(1.5px);
+            mix-blend-mode: screen;
+        }
+        .skull-wrapper { position: relative; animation: ghost-float 5s ease-in-out infinite; }
+        .skull-image { width: 180px; height: auto; position: relative; z-index: 5; }
+        .skull-eyes { position: absolute; top: 38%; left: 0; width: 100%; display: flex; justify-content: center; gap: 16px; z-index: 6; }
+        .eye { width: 12px; height: 12px; background: var(--pure-white); border-radius: 50%; box-shadow: 0 0 20px var(--pure-white); animation: pulse-eye 2.5s infinite alternate; }
+
+        /* صندوق الماتريكس */
+        .cyber-box { height: 400px; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 30px; background: rgba(2, 2, 2, 0.95); border-radius: 20px; position: relative; overflow: hidden; border: 1px solid var(--danger-red); box-shadow: inset 0 0 30px rgba(255, 0, 60, 0.1); }
+        #matrix-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; opacity: 0.85; border-radius: 20px; }
+
+        @media (max-width: 900px) {
+            .grid-layout { grid-template-columns: 1fr; gap: 25px; }
+            .grid-3 { grid-template-columns: 1fr; gap: 20px; }
+            .header-title { font-size: 2rem; }
+            .container { padding: 110px 15px 40px 15px; }
+            .glass-panel { padding: 25px 20px; }
+            .auth-title { font-size: 2.5rem; letter-spacing: 4px; }
+            .cyber-box { height: 350px; }
+            .skull-image { width: 140px; } 
+            .profile-avatar-container { width: 100px !important; height: 100px !important; }
+        }
+
+        @keyframes scan-screen { 0% { top: -10%; opacity: 0; } 10% { opacity: 0.3; } 90% { opacity: 0.3; } 100% { top: 110%; opacity: 0; } }
+        @keyframes slide-down { to { transform: translateY(0); opacity: 1; } }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes ghost-float { 
+            0%, 100% { transform: translate(-50%, -50%) translateY(0) rotate(0deg); } 
+            50% { transform: translate(-50%, -50%) translateY(-15px) rotate(3deg); } 
+        }
+        @keyframes pulse-eye { 0% { opacity: 0.3; } 100% { opacity: 1; box-shadow: 0 0 25px var(--pure-white); } }
+        @keyframes pulse-ring { 0% { transform: scale(0.9); opacity: 0.5; } 100% { transform: scale(1.1); opacity: 1; } }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+        @keyframes mechanical-talk { 0%, 100% { height: 1px; } 25% { height: 5px; } 50% { height: 2px; } 75% { height: 8px; } }
+        @keyframes glitch { 
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); filter: hue-rotate(90deg); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); filter: hue-rotate(-90deg); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-scanner"></div>
+
+    <audio id="welcome-audio"><source src="welcome_ai.mp3" type="audio/mpeg"></audio>
+    <audio id="bg-music" loop><source src="STRUCT (Slowed)(MP3_160K)_4.mp3" type="audio/mpeg"></audio>
+
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+    
+    <div id="ghost-skull">
+        <div class="skull-wrapper">
+            <img src="skull.png" alt="Cyber Skull" class="skull-image">
+            <div class="skull-eyes"><div class="eye"></div><div class="eye"></div></div>
+        </div>
+    </div>
+    
+    <div id="page-transition"><div class="transition-curtain"></div></div>
+
+    <div id="auth-screen">
+        <h1 class="auth-title">ELITE<span style="color:var(--danger-red)">_CORE</span></h1>
+        <p class="auth-subtitle">SYSTEM ARCHITECTURE & OFFENSIVE SECURITY</p>
+        <button class="auth-btn" onclick="authenticate()">INITIALIZE PROTOCOL</button>
+    </div>
+
+    <div id="mute-btn" class="sound-control" onclick="toggleMute()" title="كتم/تشغيل الصوت"><i class="ri-volume-up-line"></i></div>
+
+    <div id="ai-robot">
+        <!-- Robot HTML Remains Unchanged -->
+        <div class="robot-dialog" id="bot-dialog-box"><span id="bot-dialog-text"></span><span class="cursor"></span></div>
+        <div class="robot-body">
+            <div class="robot-antenna"></div>
+            <div class="robot-sensor-array">
+                <div class="robot-sensor-dot"></div><div class="robot-sensor-dot"></div>
+                <div class="robot-sensor-dot"></div><div class="robot-sensor-dot"></div>
+            </div>
+            <div class="robot-head-casing">
+                <div class="robot-head-seam"></div>
+                <div class="robot-screws"></div>
+                <div class="pixel-face">
+                    <div class="face-scanline"></div>
+                    <div class="pixel-eyes">
+                        <div class="pixel-eye-container"><div class="pixel-eye-lens"></div><div class="pupil" id="pupil-l"></div></div>
+                        <div class="pixel-eye-container"><div class="pixel-eye-lens"></div><div class="pupil" id="pupil-r"></div></div>
+                    </div>
+                    <div class="pixel-mouth" id="bot-mouth"><div class="mouth-led"></div></div>
+                </div>
+            </div>
+            <div class="robot-neck"><div class="neck-cable"></div><div class="neck-hydraulic"></div></div>
+            <div class="robot-torso">
+                <div class="robot-shoulder left"><div class="robot-arm" id="bot-arm-l"></div></div>
+                <div class="robot-shoulder right"><div class="robot-arm" id="bot-arm-r"></div></div>
+                <div class="torso-vents"><div class="vent-slot"></div><div class="vent-slot"></div><div class="vent-slot"></div></div>
+                <div class="torso-core"><div class="core-reactor"></div></div>
+                <div class="torso-panel">
+                    <div class="panel-led active-led"></div><div class="panel-led"></div>
+                    <div class="panel-led active-led"></div><div class="panel-led"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hud-nav-wrapper" id="navbar" style="display: none;">
+        <nav class="hud-nav">
+            <a onclick="showSection('home', this)" class="active"><i class="ri-shield-flash-line"></i> المركزية</a>
+            <a onclick="showSection('about', this)"><i class="ri-fingerprint-line"></i> الهوية</a>
+            <a onclick="showSection('arsenal', this)"><i class="ri-terminal-box-line"></i> الترسانة</a>
+            <a onclick="showSection('bio-tech', this)"><i class="ri-pulse-line"></i> الاندماج البيولوجي</a>
+            <a onclick="showSection('space-destiny', this)"><i class="ri-planet-line"></i> غزو الكون</a>
+            <a onclick="showSection('ai-future', this)"><i class="ri-cpu-line"></i> المستقبل</a>
+            <a onclick="showSection('terminal-sec', this)"><i class="ri-terminal-window-line"></i> التيرمنال</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        
+        <!-- 1. المركزية (Home) -->
+        <div id="home" class="section active">
+            <div class="glass-panel" style="width: fit-content; padding: 15px 30px; background: #000; border-color: var(--danger-red); margin-bottom: 30px; margin-left: auto; margin-right: 0; display: flex; justify-content: center; align-items: center; flex-direction: column;">
+                <div class="profile-avatar-container" style="width: 120px; height: 120px; border: 2px dashed var(--danger-red); border-radius: 50%; overflow: hidden; box-shadow: 0 0 25px var(--glow-red); position: relative; background: #050505;">
+                    <img src="elite-avatar.gif" alt="Elite Admin" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="margin-top: 15px; font-family: 'Share Tech Mono'; color: var(--danger-red); letter-spacing: 3px; font-size: 0.9rem; text-shadow: 0 0 10px var(--danger-red);">[ SYSTEM_ADMIN_ONLINE ]</div>
+            </div>
+
+            <div class="grid-layout">
+                <div class="glass-panel">
+                    <div style="font-family: 'Share Tech Mono'; color:var(--hud-blue); font-size: 0.75rem; margin-bottom: 10px; letter-spacing: 2px;">[SYS_ID: USER_FA_01]</div>
+                    <h1 class="header-title">المطور فضل عبدالله الشعيبي</h1>
+                    <h2 class="subtitle">LEAD SYSTEM ARCHITECT // OFFENSIVE SECURITY</h2>
+                    <p>هيكل تقني رفيع المستوى بخبرة احترافية عميقة. أعمل على هندسة وبناء <span class="highlight">أنظمة برمجية مؤسسية</span> شديدة التعقيد، والدمج بين التقنية والبيولوجيا لقيادة البشرية نحو التوسع الكوني.</p>
+                </div>
+                
+                <div class="glass-panel cyber-box">
+                    <canvas id="matrix-canvas"></canvas>
+                    <div style="position: absolute; z-index: 5; text-align: center; color: var(--danger-red); font-family: 'Share Tech Mono'; letter-spacing: 5px;">
+                        <p style="font-size: 0.9rem; font-weight: bold; background: rgba(0,0,0,0.8); padding: 5px 15px; border: 1px solid var(--danger-red); border-radius: 5px;">MATRIX CORE ONLINE</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-panel" style="margin-top: 20px;">
+                <h2 class="header-title" style="font-size: 2rem;">سجلات الأمن الهجومي <span style="color:var(--danger-red)">// HACK_LOGS</span></h2>
+                <p>مكتبة السجلات والعمليات التقنية. تغطي مقالات تحليل الثغرات المعقدة، وتقنيات اختراق الشبكات اللاسلكية، وبناء الفيروسات التجريبية.</p>
+                
+                <div class="grid-3">
+                    <div class="premium-card" style="border-color: #333;">
+                        <div class="hud-icon-wrapper">
+                            <div class="hud-ring outer" style="border-top-color: var(--hud-blue);"></div>
+                            <div class="hud-ring middle" style="border-left-color: var(--hud-blue);"></div>
+                            <div class="hud-ring inner" style="background: rgba(0,240,255,0.05); box-shadow: inset 0 0 10px rgba(0,240,255,0.2);"></div>
+                            <i class="ri-bug-line premium-icon" style="color: var(--hud-blue);"></i>
+                        </div>
+                        <h3>Zero-Day Exploits</h3>
+                        <p>استراتيجيات اكتشاف واستغلال الثغرات الصفرية في بيئات المؤسسات وأنظمة النواة قبل ترقيعها.</p>
+                        <div style="margin-top: 15px; border-top: 1px solid #333; padding-top: 10px; width: 100%; color: var(--hud-blue); font-size: 0.8rem; font-family: 'Share Tech Mono';">[ READ_ACCESS: GRANTED ]</div>
+                    </div>
+                    
+                    <div class="premium-card" style="border-color: #333;">
+                        <div class="hud-icon-wrapper">
+                            <div class="hud-ring outer"></div>
+                            <div class="hud-ring middle"></div>
+                            <div class="hud-ring inner"></div>
+                            <i class="ri-skull-line premium-icon"></i>
+                        </div>
+                        <h3>هندسة الفيروسات</h3>
+                        <p>بنية البرمجيات الخبيثة متعددة الأشكال (Polymorphic) وتكتيكات التهرب من أقوى برامج مكافحة الفيروسات.</p>
+                        <div style="margin-top: 15px; border-top: 1px solid #333; padding-top: 10px; width: 100%; color: var(--danger-red); font-size: 0.8rem; font-family: 'Share Tech Mono';">[ READ_ACCESS: RESTRICTED ]</div>
+                    </div>
+                    
+                    <div class="premium-card" style="border-color: #333;">
+                        <div class="hud-icon-wrapper">
+                            <div class="hud-ring outer" style="border-top-color: var(--bio-green);"></div>
+                            <div class="hud-ring middle" style="border-left-color: var(--bio-green);"></div>
+                            <div class="hud-ring inner" style="background: rgba(0,255,136,0.05); box-shadow: inset 0 0 10px rgba(0,255,136,0.2);"></div>
+                            <i class="ri-mac-line premium-icon" style="color: var(--bio-green);"></i>
+                        </div>
+                        <h3>Social Engineering</h3>
+                        <p>اختراق العقل البشري. أساليب الهندسة الاجتماعية المتقدمة لخداع الأهداف واستخراج كلمات المرور الحساسة.</p>
+                        <div style="margin-top: 15px; border-top: 1px solid #333; padding-top: 10px; width: 100%; color: var(--bio-green); font-size: 0.8rem; font-family: 'Share Tech Mono';">[ READ_ACCESS: GRANTED ]</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. الهوية (About) -->
+        <div id="about" class="section">
+             <div class="glass-panel">
+                <div class="sys-data">[FILE: IDENTITY_PROTOCOL]</div>
+                <div class="sys-status">ACTIVE</div>
+                <h1 class="header-title">الهوية الاستراتيجية <span style="color:var(--danger-red)">// BIOGRAPHY</span></h1>
+                <p>أنا <b style="color: var(--pure-white);">فضل عبدالله الشعيبي</b>، مهندس برمجيات ومختبر اختراق ورؤيوي تقني. أتبنى عقلية هجومية لبناء وتفكيك الأنظمة، مع رؤية لم تتوقف عند جدران النواة البرمجية بل تمتد لإعادة تعريف الحدود البيولوجية والكونية للبشرية.</p>
+                <div class="grid-3">
+                    <div class="premium-card">
+                        <div class="hud-icon-wrapper">
+                            <div class="hud-ring outer"></div>
+                            <div class="hud-ring middle"></div>
+                            <div class="hud-ring inner"></div>
+                            <i class="ri-shield-keyhole-line premium-icon"></i>
+                        </div>
+                        <h3>الأمن الهجومي</h3>
+                        <p>تفكيك الأنظمة واستغلال الثغرات وبناء جدران ذكية عصية على الاختراق.</p>
+                    </div>
+                    <div class="premium-card">
+                        <div class="hud-icon-wrapper">
+                            <div class="hud-ring outer"></div>
+                            <div class="hud-ring middle"></div>
+                            <div class="hud-ring inner"></div>
+                            <i class="ri-code-s-slash-line premium-icon"></i>
+                        </div>
+                        <h3>هندسة البرمجيات</h3>
+                        <p>تطوير بنى تحتية برمجية قابلة للتوسع مع أداء عالٍ للغاية وتأمين كامل.</p>
+                    </div>
+                    <div class="premium-card">
+                        <div class="hud-icon-wrapper">
+                            <div class="hud-ring outer"></div>
+                            <div class="hud-ring middle"></div>
+                            <div class="hud-ring inner"></div>
+                            <i class="ri-global-line premium-icon"></i>
+                        </div>
+                        <h3>الرؤية العالمية</h3>
+                        <p>التوسع نحو المملكة المتحدة (UK) لتأسيس كيانات تقنية عابرة للقارات.</p>
+                    </div>
+                </div>
+             </div>
+        </div>
+
+        <!-- 3. الترسانة (Arsenal) -->
+        <div id="arsenal" class="section">
+            <div class="glass-panel">
+               <div class="sys-data">[HARDWARE & TACTICS]</div>
+               <h1 class="header-title">الترسانة التقنية <span style="color:var(--danger-red)">// ARSENAL</span></h1>
+               <p>أدير عملياتي البرمجية والأمنية عبر بيئات تشغيل متعددة ومخصصة للحوسبة الثقيلة وتطوير النواة، مع اعتماد كامل على توزيعات لينكس الاحترافية.</p>
+               <div class="grid-3">
+                   <div class="premium-card">
+                       <div class="hud-icon-wrapper">
+                           <div class="hud-ring outer" style="border-top-color: var(--hud-blue);"></div>
+                           <div class="hud-ring middle" style="border-left-color: var(--hud-blue);"></div>
+                           <div class="hud-ring inner" style="background: rgba(0,240,255,0.05); box-shadow: inset 0 0 10px rgba(0,240,255,0.2);"></div>
+                           <i class="ri-terminal-box-line premium-icon" style="color:var(--hud-blue);"></i>
+                       </div>
+                       <h3>Linux Architecture</h3>
+                       <p>الاعتماد على بيئات Arch Linux و Kali Linux كمنصات أساسية للتحكم البرمجي والأمن السيبراني الهجومي.</p>
+                   </div>
+                   <div class="premium-card">
+                       <div class="hud-icon-wrapper">
+                           <div class="hud-ring outer"></div>
+                           <div class="hud-ring middle"></div>
+                           <div class="hud-ring inner"></div>
+                           <i class="ri-cpu-line premium-icon" style="color:var(--danger-red);"></i>
+                       </div>
+                       <h3>Hardware Tuning</h3>
+                       <p>إدارة الأنظمة والعتاد المتقدم (مثل منصات الألعاب والمحمول المخصصة) لتحقيق أقصى أداء معالجة واستقرار.</p>
+                   </div>
+                   <div class="premium-card">
+                       <div class="hud-icon-wrapper">
+                           <div class="hud-ring outer" style="border-top-color: var(--bio-green);"></div>
+                           <div class="hud-ring middle" style="border-left-color: var(--bio-green);"></div>
+                           <div class="hud-ring inner" style="background: rgba(0,255,136,0.05); box-shadow: inset 0 0 10px rgba(0,255,136,0.2);"></div>
+                           <i class="ri-shield-check-line premium-icon" style="color:var(--bio-green);"></i>
+                       </div>
+                       <h3>Network Defense & Scan</h3>
+                       <p>استخدام أدوات الفحص المتقدمة (Nmap, Hashcat, arp-scan) لتحليل حزم البيانات واختبار استقرار الشبكات.</p>
+                   </div>
+               </div>
+            </div>
+       </div>
+
+        <!-- 4. التكافل البيولوجي (Bio-Tech) -->
+        <div id="bio-tech" class="section">
+             <div class="glass-panel">
+                <div class="sys-data">[BIO_DIGITAL_FUSION]</div>
+                <h1 class="header-title">التكافل البيولوجي الرقمي <span style="color:var(--bio-green)">// BIO-TECH</span></h1>
+                <p>نحن على مشارف حقبة تتلاشى فيها الحدود بين اللحم والآلة. <span class="highlight-bio">التمازج العصبي الرقمي</span> هو الخطوة القادمة لتطوير الإدراك البشري ودمجه مع قدرات المعالجة الفائقة للذكاء الاصطناعي.</p>
+                <div class="grid-3">
+                    <div class="premium-card">
+                        <div class="hud-icon-wrapper">
+                            <div class="hud-ring outer" style="border-top-color: var(--bio-green);"></div>
+                            <div class="hud-ring middle" style="border-left-color: var(--bio-green);"></div>
+                            <div class="hud-ring inner" style="background: rgba(0,255,136,0.05); box-shadow: inset 0 0 10px rgba(0,255,136,0.2);"></div>
+                            <i class="ri-brain-line premium-icon" style="color:var(--bio-green);"></i>
+                        </div>
+                        <h3>الواجهات العصبية</h3>
+                        <p>تحويل الإشارات البيولوجية العصبية إلى بيانات رقمية قابلة للمعالجة والتوجيه الفوري.</p>
+                    </div>
+                    <div class="premium-card">
+                        <div class="hud-icon-wrapper">
+                            <div class="hud-ring outer" style="border-top-color: var(--bio-green);"></div>
+                            <div class="hud-ring middle" style="border-left-color: var(--bio-green);"></div>
+                            <div class="hud-ring inner" style="background: rgba(0,255,136,0.05); box-shadow: inset 0 0 10px rgba(0,255,136,0.2);"></div>
+                            <i class="ri-pulse-line premium-icon" style="color:var(--bio-green);"></i>
+                        </div>
+                        <h3>تعزيز الذاكرة والادراك</h3>
+                        <p>استخدام الرقائق الذكية لرفع كفاءة التخزين البشري واسترجاع المعارف التقنية بسرعة فائقة.</p>
+                    </div>
+                    <div class="premium-card">
+                        <div class="hud-icon-wrapper">
+                            <div class="hud-ring outer" style="border-top-color: var(--bio-green);"></div>
+                            <div class="hud-ring middle" style="border-left-color: var(--bio-green);"></div>
+                            <div class="hud-ring inner" style="background: rgba(0,255,136,0.05); box-shadow: inset 0 0 10px rgba(0,255,136,0.2);"></div>
+                            <i class="ri-leaf-line premium-icon" style="color:var(--bio-green);"></i>
+                        </div>
+                        <h3>التناغم الحيوي الآلي</h3>
+                        <p>إزالة القيود البيولوجية التقليدية عبر هندسة أنظمة حيوية متوافقة مع الأجهزة الذكية.</p>
+                    </div>
+                </div>
+             </div>
+        </div>
+
+        <!-- 5. غزو الكون (Space Destiny) -->
+        <div id="space-destiny" class="section">
+             <div class="glass-panel">
+                <div class="sys-data">[INTERSTELLAR_EXPEDITION]</div>
+                <h1 class="header-title">المصير الكوني وغزو الفضاء <span style="color:var(--cosmic-purple)">// COSMIC DESTINY</span></h1>
+                <p>البقاء على كوكب واحد هو مجرد مرحلة طفولة للحضارة البشرية. <span class="highlight-cosmic">الاستيطان الفضائي</span> واستغلال موارد النظم الكونية المجاورة هو الغاية الحتمية لبقاء وتطور العقل البشري.</p>
+                <div class="grid-3">
+                    <div class="premium-card">
+                        <div class="hud-icon-wrapper">
+                            <div class="hud-ring outer" style="border-top-color: var(--cosmic-purple);"></div>
+                            <div class="hud-ring middle" style="border-left-color: var(--cosmic-purple);"></div>
+                            <div class="hud-ring inner" style="background: rgba(176,38,255,0.05); box-shadow: inset 0 0 10px rgba(176,38,255,0.2);"></div>
+                            <i class="ri-rocket-2-line premium-icon" style="color:var(--cosmic-purple);"></i>
+                        </div>
+                        <h3>الدفع الفائق</h3>
+                        <p>تطوير أنظمة دفع تعتمد على الفيزياء الكمية لاختصار المسافات بين المجرات.</p>
+                    </div>
+                    <div class="premium-card">
+                        <div class="hud-icon-wrapper">
+                            <div class="hud-ring outer" style="border-top-color: var(--cosmic-purple);"></div>
+                            <div class="hud-ring middle" style="border-left-color: var(--cosmic-purple);"></div>
+                            <div class="hud-ring inner" style="background: rgba(176,38,255,0.05); box-shadow: inset 0 0 10px rgba(176,38,255,0.2);"></div>
+                            <i class="ri-planet-line premium-icon" style="color:var(--cosmic-purple);"></i>
+                        </div>
+                        <h3>الاستيطان الذاتي</h3>
+                        <p>بناء مستعمرات فضائية مستقلة تدار بالكامل بواسطة الذكاء الاصطناعي المركزي.</p>
+                    </div>
+                    <div class="premium-card">
+                        <div class="hud-icon-wrapper">
+                            <div class="hud-ring outer" style="border-top-color: var(--cosmic-purple);"></div>
+                            <div class="hud-ring middle" style="border-left-color: var(--cosmic-purple);"></div>
+                            <div class="hud-ring inner" style="background: rgba(176,38,255,0.05); box-shadow: inset 0 0 10px rgba(176,38,255,0.2);"></div>
+                            <i class="ri-galaxy-line premium-icon" style="color:var(--cosmic-purple);"></i>
+                        </div>
+                        <h3>هندسة النجوم (Dyson Spheres)</h3>
+                        <p>السيطرة على طاقة النجوم لتأمين الموارد اللانهائية للحضارة العابرة للنجوم.</p>
+                    </div>
+                </div>
+             </div>
+        </div>
+
+        <!-- 6. المستقبل (AI Future) -->
+        <div id="ai-future" class="section">
+             <div class="glass-panel">
+                <div class="sys-data">[AGI_SINGULARITY]</div>
+                <h1 class="header-title">المستقبل والذكاء الفائق <span style="color:var(--hud-blue)">// AI FUTURE</span></h1>
+                <p>الذكاء الاصطناعي العام (AGI) ليس مجرد أداة برمجية؛ بل هو <span class="highlight">العمود الفقري</span> للمستقبل. قيادة هذا التحول تتطلب فهماً عميقاً لأمن النماذج وتوجيه الخوارزميات نحو خدمة التطور البشري.</p>
+                <div class="grid-3">
+                    <div class="premium-card">
+                        <div class="hud-icon-wrapper">
+                            <div class="hud-ring outer" style="border-top-color: var(--hud-blue);"></div>
+                            <div class="hud-ring middle" style="border-left-color: var(--hud-blue);"></div>
+                            <div class="hud-ring inner" style="background: rgba(0,240,255,0.05); box-shadow: inset 0 0 10px rgba(0,240,255,0.2);"></div>
+                            <i class="ri-cpu-line premium-icon" style="color:var(--hud-blue);"></i>
+                        </div>
+                        <h3>الذكاء الاصطناعي العام</h3>
+                        <p>بناء شبكات عصبية قادرة على التعلم الذاتي والتفكير المستقل بما يتجاوز القدرات البشرية.</p>
+                    </div>
+                    <div class="premium-card">
+                        <div class="hud-icon-wrapper">
+                            <div class="hud-ring outer" style="border-top-color: var(--hud-blue);"></div>
+                            <div class="hud-ring middle" style="border-left-color: var(--hud-blue);"></div>
+                            <div class="hud-ring inner" style="background: rgba(0,240,255,0.05); box-shadow: inset 0 0 10px rgba(0,240,255,0.2);"></div>
+                            <i class="ri-shield-star-line premium-icon" style="color:var(--hud-blue);"></i>
+                        </div>
+                        <h3>أمن النماذج (AI Safety)</h3>
+                        <p>تحصين خوارزميات الذكاء الاصطناعي ضد محاولات الاختراق والتوجيه الخبيث (Prompt Injection).</p>
+                    </div>
+                    <div class="premium-card">
+                        <div class="hud-icon-wrapper">
+                            <div class="hud-ring outer" style="border-top-color: var(--hud-blue);"></div>
+                            <div class="hud-ring middle" style="border-left-color: var(--hud-blue);"></div>
+                            <div class="hud-ring inner" style="background: rgba(0,240,255,0.05); box-shadow: inset 0 0 10px rgba(0,240,255,0.2);"></div>
+                            <i class="ri-eye-line premium-icon" style="color:var(--hud-blue);"></i>
+                        </div>
+                        <h3>التنبؤ الاستباقي</h3>
+                        <p>استخدام النماذج المتقدمة لتحليل المستقبل التقني وتفادي الأزمات قبل وقوعها.</p>
+                    </div>
+                </div>
+             </div>
+        </div>
+
+        <!-- 7. التيرمنال (Terminal) -->
+        <div id="terminal-sec" class="section">
+            <div class="glass-panel" style="padding: 0; background: #050505; border: 1px solid var(--hacker-green); box-shadow: 0 0 20px rgba(0, 255, 0, 0.15); border-radius: 12px; direction: ltr;">
+                <div style="background: #111; padding: 12px 20px; border-bottom: 1px solid var(--hacker-green); color: var(--hacker-green); font-family: 'Share Tech Mono'; display: flex; justify-content: space-between; border-top-left-radius: 12px; border-top-right-radius: 12px; font-weight: bold;">
+                    <span>root@elite-system:~</span><span>HACKER_TERMINAL_V1.0</span>
+                </div>
+                <div style="padding: 25px; font-family: 'Share Tech Mono', monospace; color: var(--hacker-green); min-height: 350px; display: flex; flex-direction: column;">
+                    <p style="color: var(--hacker-green);">[!] SYSTEM BOOT INITIATED...</p>
+                    <p style="color: var(--hacker-green);">[+] LOADED ARCHITECTURE: ELITE_CORE_V4.2</p>
+                    <p style="color: var(--hacker-green);">[+] SECURITY LEVEL: OFFENSIVE & DEFENSIVE</p>
+                    <p style="color: var(--hacker-green); margin-top: 20px;">root@elite-system:~# <span style="animation: blink 1s infinite;">_</span></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // تأثير الماوس
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorRing = document.getElementById('cursor-ring');
+        document.addEventListener('mousemove', (e) => {
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+            cursorRing.style.left = e.clientX + 'px';
+            cursorRing.style.top = e.clientY + 'px';
+        });
+
+        // إعدادات الصوت
+        let isMuted = false;
+        const bgMusic = document.getElementById('bg-music');
+        const welcomeAudio = document.getElementById('welcome-audio');
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            bgMusic.muted = isMuted;
+            welcomeAudio.muted = isMuted;
+            document.getElementById('mute-btn').innerHTML = isMuted ? '<i class="ri-volume-mute-line"></i>' : '<i class="ri-volume-up-line"></i>';
+        }
+
+        // تشغيل كود الماتريكس باللون الأحمر
+        function startMatrixEffect() {
+            const canvas = document.getElementById('matrix-canvas');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            
+            function resize() {
+                canvas.width = canvas.parentElement.offsetWidth;
+                canvas.height = canvas.parentElement.offsetHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+            
+            const chars = '01';
+            const fontSize = 16;
+            const columns = canvas.width / fontSize;
+            const drops = [];
+            
+            for (let x = 0; x < columns; x++) { drops[x] = Math.random() * canvas.height; }
+            
+            function draw() {
+                ctx.fillStyle = 'rgba(2, 2, 2, 0.15)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = '#ff003c';
+                ctx.font = fontSize + 'px "Share Tech Mono"';
+                
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.95) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        // تحريك الجمجمة وشبح التنقل
+        function updateSkullPosition(sectionId) {
+            const skull = document.getElementById('ghost-skull');
+            if(!skull) return;
+            
+            if(sectionId === 'home') {
+                skull.classList.remove('ghost-mode');
+                const cyberBox = document.querySelector('.cyber-box');
+                if(cyberBox) {
+                    const rect = cyberBox.getBoundingClientRect();
+                    skull.style.left = (rect.left + rect.width / 2) + 'px';
+                    skull.style.top = (rect.top + rect.height / 2) + 'px';
+                }
+            } else {
+                skull.classList.add('ghost-mode');
+                const positions = {
+                    'about': { top: '25%', left: '80%' },
+                    'arsenal': { top: '75%', left: '15%' },
+                    'bio-tech': { top: '35%', left: '25%' },
+                    'space-destiny': { top: '80%', left: '85%' },
+                    'ai-future': { top: '40%', left: '70%' },
+                    'terminal-sec': { top: '50%', left: '50%' }
+                };
+                if(positions[sectionId]) {
+                    skull.style.top = positions[sectionId].top;
+                    skull.style.left = positions[sectionId].left;
+                }
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            const activeSec = document.querySelector('.section.active');
+            if (activeSec && activeSec.id === 'home') {
+                updateSkullPosition('home');
+            }
+        });
+        window.addEventListener('resize', () => {
+            const activeSec = document.querySelector('.section.active');
+            if(activeSec) updateSkullPosition(activeSec.id);
+        });
+
+        // تسجيل الدخول
+        function authenticate() {
+            const authScreen = document.getElementById('auth-screen');
+            authScreen.style.opacity = '0';
+            setTimeout(() => {
+                authScreen.style.display = 'none';
+                document.getElementById('navbar').style.display = 'flex';
+                document.getElementById('mute-btn').classList.add('active');
+                document.getElementById('ai-robot').classList.add('active');
+                
+                startMatrixEffect();
+                const skull = document.getElementById('ghost-skull');
+                skull.style.display = 'block';
+                skull.classList.add('active-float');
+                setTimeout(() => { updateSkullPosition('home'); }, 100);
+                
+                startRobotWelcome();
+            }, 800);
+        }
+
+        // ترحيب الروبوت
+        function startRobotWelcome() {
+            const dialogBox = document.getElementById('bot-dialog-box');
+            const dialogText = document.getElementById('bot-dialog-text');
+            const botMouth = document.getElementById('bot-mouth');
+            const textToType = "Welcome to Fadhl Al-Shuaibi's tech website. Here, we integrate technology with machines to bring the distant future closer.";
+            
+            dialogBox.classList.add('show');
+            botMouth.classList.add('talking-sync');
+            dialogText.innerHTML = '';
+            try { welcomeAudio.play(); } catch(e) {}
+            
+            let i = 0;
+            const typingSpeed = 50; 
+            const typingInterval = setInterval(() => {
+                if (i < textToType.length) {
+                    dialogText.innerHTML += textToType.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typingInterval);
+                    botMouth.classList.remove('talking-sync');
+                    setTimeout(() => { dialogBox.classList.remove('show'); }, 4000);
+                }
+            }, typingSpeed);
+
+            welcomeAudio.onended = () => { try { bgMusic.play(); } catch(e) {} };
+            setTimeout(() => { if(welcomeAudio.paused && bgMusic.paused) { try { bgMusic.play(); } catch(e) {} } }, (textToType.length * typingSpeed) + 1500);
+        }
+
+        // التنقل بين الأقسام
+        function showSection(id, element) {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('.hud-nav a');
+            const transition = document.getElementById('page-transition');
+            
+            transition.classList.add('active');
+            
+            setTimeout(() => {
+                sections.forEach(sec => sec.classList.remove('active'));
+                navLinks.forEach(link => link.classList.remove('active'));
+                
+                const targetSec = document.getElementById(id);
+                if(targetSec) targetSec.classList.add('active');
+                if(element) element.classList.add('active');
+                
+                updateSkullPosition(id);
+                
+                setTimeout(() => { transition.classList.remove('active'); }, 300);
+            }, 400);
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
